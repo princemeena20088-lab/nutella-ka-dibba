@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #090609;
+    color: #fdf2f8;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(244, 114, 182, 0.08) 0%, transparent 45%),
+      radial-gradient(circle at 82% 38%, rgba(251, 207, 232, 0.06) 0%, transparent 42%),
+      radial-gradient(circle at 50% 82%, rgba(244, 114, 182, 0.07) 0%, transparent 48%);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Custom keyframes — compositor-only (transform & opacity) */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes teddyBounce {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.02);
+  }
+}
+
+@keyframes heartPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(48px, 108vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+@keyframes floatHeartUp {
+  0% {
+    transform: translate3d(0, 105vh, 0) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(-24px, -12vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes musicNoteRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75) rotate(-8deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(14px, -68px, 0) scale(1.12) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkleFade {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-50%, -85%) scale(1.2) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gentleShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-teddy-bounce {
+  animation: teddyBounce 3.2s ease-in-out infinite;
+}
+
+.animate-heart-pulse {
+  animation: heartPulse 2.4s ease-in-out infinite;
+}
+
+.animate-petal-fall {
+  animation: petalFall linear infinite;
+}
+
+.animate-heart-rise {
+  animation: floatHeartUp linear infinite;
+}
+
+.animate-note-rise {
+  animation: musicNoteRise 2.8s ease-out infinite;
+}
+
+.animate-sparkle-fade {
+  animation: sparkleFade 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-disc-spin {
+  animation: spinSlow 6s linear infinite;
+}
+
+.animate-gentle-shake {
+  animation: gentleShake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Glowing romantic button sheen */
+.pink-glow-btn {
+  box-shadow:
+    0 0 22px rgba(244, 114, 182, 0.32),
+    0 8px 24px -6px rgba(236, 72, 153, 0.4);
+}
+.pink-glow-btn:hover {
+  box-shadow:
+    0 0 32px rgba(249, 168, 212, 0.5),
+    0 12px 28px -6px rgba(236, 72, 153, 0.55);
+}
+
+/* Custom sleek dark-pink scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090609;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 114, 182, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 114, 182, 0.48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-teddy-bounce,
+  .animate-heart-pulse,
+  .animate-petal-fall,
+  .animate-heart-rise,
+  .animate-note-rise,
+  .animate-sparkle-fade,
+  .animate-disc-spin,
+  .animate-gentle-shake {
+    animation: none !important;
+  }
+}
